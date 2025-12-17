@@ -25,7 +25,7 @@ export function CourseDetails() {
           api.get<Lesson[]>(`/course/${id}/lessons`).catch(() => ({ data: [] as Lesson[] })), // backend may not support yet
         ]);
         setCourse(courseRes.data);
-        const alreadyFromCourse = courseRes.data.students?.some((s) => s.id === user?.id) ?? false;
+        const alreadyFromCourse = courseRes.data.students?.some((s:any) => s.id === user?.id) ?? false;
         // Fallback: check enrolled list in case students relation isn't returned
         let already = alreadyFromCourse;
         if (!already && user?.id) {
@@ -102,7 +102,7 @@ export function CourseDetails() {
 
         <div className="bg-white border rounded shadow-sm">
           <div className="px-4 py-3 border-b">
-            <h2 className="text-lg font-semibold">Lessons</h2>
+            <h2 className="text-lg font-semibold text-black">Lessons</h2>
           </div>
           {lessons.length === 0 ? (
             <div className="p-4 text-gray-600">No lessons yet.</div>

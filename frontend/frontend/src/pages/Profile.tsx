@@ -64,7 +64,7 @@ export function Profile() {
           <Field
             label="Name"
             value={form.name || ''}
-            onChange={(v) => setForm((p) => ({ ...p, name: v }))}
+            onChange={(v) => setForm((p:any) => ({ ...p, name: v }))}
             whiteText
           />
 
@@ -75,7 +75,7 @@ export function Profile() {
             type="password"
             placeholder="Leave blank to keep current"
             value={form.password || ''}
-            onChange={(v) => setForm((p) => ({ ...p, password: v }))}
+            onChange={(v) => setForm((p:any) => ({ ...p, password: v }))}
           />
 
           {error && <p className="text-sm text-red-600">{error}</p>}

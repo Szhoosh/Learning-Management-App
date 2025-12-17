@@ -18,15 +18,24 @@ const Protected = ({ element }: { element: JSX.Element }) => {
   return user ? element : <Navigate to="/login" replace />;
 };
 
+const PublicCourseView = ({ element }: { element: JSX.Element }) => {
+  const { user, loading } = useAuth();
+  if (loading) return <div>Loading...</div>;
+  if (!user) return <Navigate to="/login" replace />;
+
+  // Allow both instructors and students to view courses
+  return element;
+};
+
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+      <BrowserRouter>
+        <Routes>
         <Route path="/" element={<Navigate to="/login" replace />} />
-        <Route path="/login" element={<SignInPage />} />
-        <Route path="/signup" element={<SignUpPage />} />
+          <Route path="/login" element={<SignInPage />} />
+          <Route path="/signup" element={<SignUpPage />} />
         <Route path="/profile" element={<Protected element={<Profile />} />} />
-        <Route path="/courses" element={<Protected element={<Courses />} />} />
+        <Route path="/courses" element={<PublicCourseView element={<Courses />} />} />
 
         {/* Instructor Routes */}
         <Route
@@ -51,15 +60,17 @@ function App() {
           path="/student/dashboard"
           element={<RoleRoute allowedRoles={['student']} element={<Dashboard />} />}
         />
+
+        {/* Course viewing for both instructors and students */}
         <Route
           path="/student/course/:id"
-          element={<RoleRoute allowedRoles={['student']} element={<CourseDetails />} />}
+          element={<PublicCourseView element={<CourseDetails />} />}
         />
 
-        {/* Catch-all */}
+          {/* Catch-all */}
         <Route path="*" element={<Navigate to="/login" replace />} />
-      </Routes>
-    </BrowserRouter>
+        </Routes>
+      </BrowserRouter>
   );
 }
 

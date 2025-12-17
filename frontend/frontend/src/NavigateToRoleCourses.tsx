@@ -8,8 +8,8 @@ export const NavigateToRoleCourses = () => {
   const role = user?.role || localStorage.getItem("role");
 
   if (!role) return <Navigate to="/login" replace />;
-  if (role === "STUDENT") return <Navigate to="/student/courses" replace />;
-  if (role === "INSTRUCTOR") return <Navigate to="/instructor/courses" replace />;
+  if (role === "student") return <Navigate to="/student/courses" replace />;
+  if (role === "instructor") return <Navigate to="/instructor/courses" replace />;
 
   return <Navigate to="/login" replace />;
 };

@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 const SignUpPage = () => {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState<'student' | 'instructor'>('student');
+  const [role, setRole] = useState<UserRole>('student');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
@@ -53,7 +53,7 @@ const SignUpPage = () => {
           <select
             className="w-full rounded border px-3 py-2 focus:outline-none focus:ring"
             value={role}
-            onChange={(e) => setRole(e.target.value as 'student' | 'instructor')}
+            onChange={(e) => setRole(e.target.value as UserRole)}
           >
             <option value="student">Student</option>
             <option value="instructor">Instructor</option>

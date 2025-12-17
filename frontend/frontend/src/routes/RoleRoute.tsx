@@ -14,7 +14,11 @@ export const RoleRoute = ({ allowedRoles, element }: RoleRouteProps) => {
 
   if (!user) return <Navigate to="/login" replace />;
 
-  if (!allowedRoles.includes(user.role)) return <Navigate to="/" replace />;
+  if (!allowedRoles.includes(user.role)) {
+    // Redirect to appropriate dashboard based on role
+    const redirectPath = user.role === 'instructor' ? '/instructor/dashboard' : '/courses';
+    return <Navigate to={redirectPath} replace />;
+  }
 
   return element;
 };

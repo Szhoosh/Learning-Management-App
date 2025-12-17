@@ -4,6 +4,7 @@ import api from '../../api/client';
 import { Layout } from '../../components/Layout';
 import { useAuth } from '../../context/AuthContext';
 import type { Course, UpdateCourseDto } from '../../types';
+
 import { Edit2, Save, X, Trash2 } from 'lucide-react';
 
 export function InstructorCourseDetail() {
@@ -57,7 +58,7 @@ export function InstructorCourseDetail() {
     (course as any)?.instructor?.id === user?.id;
 
   const handleChange = (field: keyof UpdateCourseDto, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+    setFormData((prev:any) => ({ ...prev, [field]: value }));
   };
 
   const handleSave = async () => {
@@ -268,7 +269,7 @@ export function InstructorCourseDetail() {
 
         <div className="bg-white border rounded shadow-sm">
           <div className="px-6 py-4 border-b flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Lessons</h2>
+            <h2 className="text-lg font-semibold text-black">Lessons</h2>
             {isOwner && (
               <button
                 onClick={() => navigate(`/instructor/courses/${id}/lessons`)}
@@ -281,7 +282,7 @@ export function InstructorCourseDetail() {
           <div className="p-6">
             {course.lessons && course.lessons.length > 0 ? (
               <div className="space-y-3">
-                {course.lessons.map((lesson) => (
+                {course.lessons.map((lesson:any) => (
                   <div key={lesson.id} className="p-4 bg-gray-50 rounded-lg">
                     <div className="font-medium text-gray-900">{lesson.title}</div>
                     {lesson.description && (
